@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+- **Başarımlar ve Rekorlar:** başlık ekranındaki ve duraklatma menüsündeki yeni pencere; 10 başarım (ilk kâr, büyük vurgun, seri tüccar, han sahibi, zincir han, sözleşme, haydut, filo, 5.000 akçe, doğru söylenti), kişisel rekorlar ve bu seferin istatistikleri. Başarım açılınca bildirim çıkar. Kayıt: `arena.kervan.ach.v1`.
+- **Kâr serisi:** art arda kârlı satışlarda (3, 5, 8, 12) bildirim ve «en kârlı tek satış» rekoru bildirimi. Seri yalnız oturumda tutulur; en uzun seri rekor olarak saklanır.
+- Yalnızca arayüz katmanıdır; simülasyon, puanlama, bulmaca üretimi ve mevcut kayıt anahtarları değişmedi. `?auto` ve `?nosave` kalıcı yazmaz.
+
 ## v2.2 · Aralık 2026
 
 - **Zafer kaydı:** zafer ekranından «Ana menü»ye dönüp «Devam et» dersen oyun artık donuk harita yerine Sonsuz modda devam eder.
