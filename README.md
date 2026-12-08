@@ -47,6 +47,14 @@
 
 </details>
 
+## What's new in v2.3 (December 2026)
+
+- **Achievements & Records** window (title screen and pause menu): 10 achievements with an unlock notice, personal records (best score, most profitable sale, longest profit streak) and this trip's statistics. A "profit streak" notice appears on consecutive profitable sales. UI-only: balance, scoring and existing saves are unchanged; stored locally under `arena.kervan.ach.v1`. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## What's new in v2.2 (December 2026)
+
+- A victory saved via "Main menu" now resumes in Endless mode (it used to open as a frozen map); side panels keep their scroll position while the market refreshes; vertical finger-scroll works inside panels; `?nosave` also skips settings, best score and trip log; missing 3D images fall back to the drawn icons. Details in [CHANGELOG.md](CHANGELOG.md).
+
 ## What's new in v2.1 (November 2026)
 
 - **Version tag and "What's new" window** on the title screen (Turkish and English), with the last 8 finished trips and four badges (first victory, swift caravan = win before day 180, three stars, five trips). The log is stored locally under `arena.kervan.history`; the save, best score and settings keys are untouched.
@@ -101,7 +109,7 @@
 | Fullscreen | Settings | `F11` |
 
 - **Global hotkeys:** `P` / `Esc` pause, `M` music, `X` effects, `L` language, `1` `2` `3` speed (1x, 2x, 4x), `C` cycle caravans.
-- **Persistence:** Settings (master, music and effects volume, TR / EN, Low / High quality, fullscreen) are saved in `localStorage` under `arena.kervan.settings`; the run under `arena.kervan.save`, the best score under `arena.kervan.best`, the last 8 trips under `arena.kervan.history`. Turkish is the default language.
+- **Persistence:** Settings (master, music and effects volume, TR / EN, Low / High quality, fullscreen) are saved in `localStorage` under `arena.kervan.settings`; the run under `arena.kervan.save`, the best score under `arena.kervan.best`, the last 8 trips under `arena.kervan.history`, and achievements and personal records under `arena.kervan.ach.v1`. Turkish is the default language.
 
 <details>
 <summary><b>URL flags for testing</b></summary>

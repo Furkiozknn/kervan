@@ -70,6 +70,7 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 body { touch-action: none; user-select: none; -webkit-user-select: none; }
+.panel, #title .box, .modal .box { touch-action: pan-y; }   /* v2.2: allow vertical finger-scroll inside scrollable panels */
 canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
 button { font: inherit; color: inherit; }
 .hidden { display: none !important; }
@@ -702,7 +703,7 @@ img.gi3 { width: 30px; height: 30px; object-fit: contain; margin: -3px 0; filter
   .lbl.han { min-height: 44px; padding: 8px 14px; }
   table.goods td { padding: 12px 6px; }
   .trade input[type=range], .trade-slider-wrap input[type=range] { height: 44px; }
-  .quick-btn { min-height: 42px; min-width: 42px; padding: 0 8px; }
+  .quick-btn { min-height: 44px; min-width: 44px; padding: 0 8px; }
 }
 
 /* Floating profit / loss trade feedback */
@@ -997,7 +998,7 @@ kbd {
 
 
 /* v2.1: Yenilikler penceresi, sürüm etiketi, küçük başlık bağlantıları */
-#title .minirow { display: flex; gap: 8px; margin-top: 12px; }
+#title .minirow { display: flex; gap: 8px; margin-top: 2px; }
 #title .minirow .btn { flex: 1; min-height: 44px; font-size: 13.5px; padding: 0 8px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .newslist { margin: 0 0 12px; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-dim); }
 .newslist li { margin-bottom: 6px; }
@@ -1055,9 +1056,14 @@ kbd {
     bottom: calc(26px + env(safe-area-inset-bottom));
   }
   #hint { display: none; }
-  #title .box { padding: 24px 20px 18px; }
-  #title h1 { font-size: 52px; }
-  #title .logo svg { width: 96px; height: 96px; }
+  #title .box { padding: 18px 18px 14px; }
+  #title h1 { font-size: 46px; }
+  #title .tag1 { margin: 6px 0 10px; font-size: 16px; }
+  #title .how { font-size: 13.5px; line-height: 1.45; padding: 10px 14px 10px 32px; margin: 0 0 12px; }
+  #title .menu { gap: 8px; }
+  #title .menu .btn { min-height: 46px; font-size: 16px; }
+  #title .best { margin-top: 10px; }
+  #title .logo svg { width: 88px; height: 88px; }
   .cols { grid-template-columns: 1fr; }
   .set { grid-template-columns: 100px 1fr 40px; }
   .pause-keys { grid-template-columns: 1fr; }
@@ -1070,6 +1076,16 @@ kbd {
   #hud .tools .opt { display: none; }
   .chip { padding: 0 6px; font-size: 13px; gap: 4px; }
   .chip svg { width: 18px; height: 18px; }
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  #title .box { padding: 20px 30px 16px; }
+  #title h1 { font-size: 56px; }
+  #title .tag1 { margin: 6px 0 12px; }
+  #title .how { padding: 10px 16px 10px 36px; margin: 0 0 12px; }
+  #title .menu { gap: 8px; }
+  #title .menu .btn { min-height: 46px; font-size: 16.5px; }
+  #title .best { margin-top: 10px; }
 }
 
 @media (max-height: 500px) and (min-width: 761px) {
@@ -1115,11 +1131,11 @@ kbd {
 .modal .endhead h2 { margin: 0; }
 .modal .endhead img.fig3 { height: 92px; width: auto; flex: none; filter: drop-shadow(0 6px 8px rgba(70, 34, 10, 0.35)); }
 @media (max-width: 760px) {
-  #title .logo { height: 112px; }
+  #title .logo { height: 88px; }
   .modal .endhead img.fig3 { height: 76px; }
 }
 @media (max-height: 800px) and (min-width: 761px) {
-  #title .logo { height: 96px; }
+  #title .logo { height: 82px; }
   .modal .endhead img.fig3 { height: 60px; }
 }
 @media (max-height: 500px) and (min-width: 761px) {
@@ -1631,6 +1647,7 @@ class KervanSim {
     for (const h2 of hans) h2.d *= k;
     cv.path = { pts, cum, len: L, segs, hans, hours: best.hours, d: 0, segIdx: 0 };
     cv.dest = to;
+    cv.from = best.toB ? road.a : road.b;   // v2.2: the new path starts mid-road; its "from" is the road end it left behind (display only)
     if (cv.owner === 'player') this.emit({ type: 'depart', cv: cv.id, to });
     return { ok: true, hours: this.travelHoursToDays(cv.path, 0) };
   }
@@ -3026,7 +3043,7 @@ const EASE = {
 const his = (() => {
   const tweens = new Set();
   let stopT = 0, olcek = 1, travma = 0;
-  const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Arena && Arena.settings && Arena.settings.motion === false); } catch (e) { return false; } };
+  const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Arena && Arena.settings && (Arena.settings.reducedMotion === true || Arena.settings.motion === false)); } catch (e) { return false; } };
   const api = {
     EASE,
     tween(obj, hedef, sure = 0.3, ease = 'outCubic') {
@@ -3122,8 +3139,9 @@ const isLowSpec = detectLowSpec();
 const settings = Object.assign({ master: 0.8, music: 0.6, sfx: 0.8, lang: /^tr/i.test(navigator.language || '') ? 'tr' : 'en', quality: isLowSpec ? 'low' : 'high', musicOn: true, sfxOn: true, muted: false }, store.get(SKEY) || {});
 if (settings.lang !== 'tr' && settings.lang !== 'en') settings.lang = (/^tr/i.test(navigator.language || '') ? 'tr' : 'en'); // stored unknown language -> browser's
 if (FLAGS.lang === 'en' || FLAGS.lang === 'tr') settings.lang = FLAGS.lang;
-const saveSettings = () => store.set(SKEY, settings);
+const saveSettings = () => { if (!FLAGS.nosave) store.set(SKEY, settings); };   // v2.2: ?nosave also covers settings
 const lowQ = () => FLAGS.low || settings.quality === 'low';
+{ const dofEl = document.getElementById('dof'); if (dofEl && lowQ()) dofEl.classList.add('hidden'); }   // v2.2: no backdrop-blur layer in low quality
 
 // ------------------------------------------------------------------------------------------------
 // noise + terrain
@@ -4061,12 +4079,14 @@ const STR = {
     banditsHere: 'Bandits', stars: 'stars', auto: 'Autoplay', yes: 'Yes', no: 'No',
     produced: 'produces', wanted: 'wants', none: '—',
     fleet: 'Caravan Fleet', chronicle: 'Chronicle', saveSummary: 'Saved: Day {d} · {a} akçe',
+    keyPanKeys: 'WASD / Arrows', keyZoomKeys: '+ - / Wheel', spreadLbl: 'spread', verMonth: 'Dec 2026', newsItemsV22: ['A victory saved with "Main menu" now resumes in Endless mode instead of a frozen map.', 'Side panels keep your scroll position while the market refreshes.', '"?nosave" now also skips settings, best score and trip log.'],
     keyPan: 'Pan map', keyZoom: 'Zoom in / out', keyCaravan: 'Select caravan', keySpeed: 'Sim speed', controlsHelp: 'Keyboard Controls',
   },
 };
 // Add Turkish extra strings
 Object.assign(STR.tr, {
   fleet: 'Kervan Filosu', chronicle: 'Tarih & Mevsim', saveSummary: 'Kayıt: {d}. gün · {a} akçe',
+  keyPanKeys: 'WASD / Oklar', keyZoomKeys: '+ - / Tekerlek', spreadLbl: 'fark', verMonth: 'Aralık 2026', newsItemsV22: ['«Ana menü» ile kaydedilen zafer artık donuk harita yerine Sonsuz modda devam ediyor.', 'Yan paneller, pazar yenilenirken kaydırma konumunu koruyor.', '«?nosave» artık ayarları, en iyi skoru ve sefer kaydını da yazmıyor.'],
   keyPan: 'Haritayı kaydır', keyZoom: 'Yakınlaş / Uzaklaş', keyCaravan: 'Kervan seç', keySpeed: 'Oyun hızı', controlsHelp: 'Klavye Kısayolları',
   rumors: 'Han söylentileri', rumorBuy: 'Söylenti satın al ({c} akçe)', rumorWait: 'Handa yeni söz yok, {n}. günü bekle',
   rumorInfo: 'Hancı kulağına bir fiyat haberi fısıldar. Bazıları boş çıkar ya da tersi olur.',
@@ -4084,6 +4104,14 @@ Object.assign(STR.tr, {
   histWon: 'Zafer', histBankrupt: 'İflas', histTimeout: 'Süre doldu', histRow: '{n}. gün · {stars} yıldız · {score} puan',
   bgWin: 'İlk zafer', bgFast: 'Hızlı kervan (180. günden önce zafer)', bgStars: 'Üç yıldız', bgFive: 'Beş sefer tamamla',
   awFast: 'Kervan: hızlı kervan',
+  achBtn: 'Başarımlar ve Rekorlar', achTitle: 'Başarımlar ve Rekorlar', achNow: 'Bu sefer', achRecs: 'Kişisel rekorlar', achList: 'Başarımlar ({n}/{m})',
+  statDay: 'Gün', statAkce: 'Akçe', statTrips: 'Sefer', statBought: 'Alınan mal', statSold: 'Satılan mal', statDelivered: 'Teslim edilen sözleşme', statRepelled: 'Püskürtülen haydut', statBandits: 'Haydut baskını',
+  recBestSale: 'En kârlı tek satış', recBestStreak: 'En uzun kâr serisi', recBestScore: 'En iyi skor', recNone: 'Henüz yok', recUnitAkce: '{n} akçe', recUnitSale: '{n} satış', recUnitSales: '{n} satış',
+  streakToast: 'Kâr serisi: art arda {n} kârlı satış!', recSaleToast: 'Yeni rekor: en kârlı satış +{n} akçe', achUnlocked: 'Başarım: {name}',
+  ach_firstProfit: 'İlk kâr: bir malı alış fiyatının üstüne sat', ach_bigSale: 'Büyük vurgun: tek satışta 500 akçe kâr', ach_streak5: 'Seri tüccar: art arda 5 kârlı satış',
+  ach_firstHan: 'Han sahibi: ilk kervansarayını kur', ach_threeHans: 'Zincir han: üç kervansaray sahibi ol', ach_contracts3: 'Sözünün eri: 3 sözleşme teslim et',
+  ach_repel1: 'Yol kesilmez: bir haydut baskınını püskürt', ach_fleet3: 'Filo: üç kervana ulaş', ach_akce5000: 'Kese dolu: 5.000 akçeye ulaş', ach_rumorTrue: 'Kulağı delik: doğru çıkan bir söylenti',
+  newsItemsV23: ['Yeni: Başarımlar ve Rekorlar penceresi (başlık ekranı ve duraklatma menüsü): 10 başarım, kişisel rekorlar ve bu seferin istatistikleri.', 'Yeni: art arda kârlı satışlarda «kâr serisi» bildirimi ve en kârlı satış rekoru.', 'Oyun dengesi, puanlama ve mevcut kayıtlar değişmedi.'],
   newsItems: ['Başlık ekranında sürüm etiketi ve bu pencere: yenilikler, son 8 sefer ve rozetler.', 'Son seferler kaydı yalnız bu cihazda tutulur; mevcut kayıt ve en iyi skor aynen duruyor.', 'Yeni rozetler: İlk zafer, Hızlı kervan, Üç yıldız, Beş sefer.', 'Telefonda hız düğmeleri 44 piksel dokunma alanına çıktı.', 'Sayfa: Türkçe başlık ve açıklama, paylaşım kartı, simge, tema rengi, Türkçe 404 sayfası ve «Diğer oyunlar» bağlantısı.', 'Ekran okuyucu etiketleri seçili dile uyuyor.'],
 });
 Object.assign(STR.en, {
@@ -4103,6 +4131,14 @@ Object.assign(STR.en, {
   histWon: 'Victory', histBankrupt: 'Bankrupt', histTimeout: 'Out of time', histRow: 'day {n} · {stars} stars · {score} points',
   bgWin: 'First victory', bgFast: 'Swift caravan (win before day 180)', bgStars: 'Three stars', bgFive: 'Finish five trips',
   awFast: 'Kervan: swift caravan',
+  achBtn: 'Achievements & Records', achTitle: 'Achievements & Records', achNow: 'This trip', achRecs: 'Personal records', achList: 'Achievements ({n}/{m})',
+  statDay: 'Day', statAkce: 'Akçe', statTrips: 'Trips', statBought: 'Goods bought', statSold: 'Goods sold', statDelivered: 'Contracts delivered', statRepelled: 'Bandits repelled', statBandits: 'Bandit raids',
+  recBestSale: 'Most profitable single sale', recBestStreak: 'Longest profit streak', recBestScore: 'Best score', recNone: 'None yet', recUnitAkce: '{n} akçe', recUnitSale: '{n} sale', recUnitSales: '{n} sales',
+  streakToast: 'Profit streak: {n} profitable sales in a row!', recSaleToast: 'New record: most profitable sale +{n} akçe', achUnlocked: 'Achievement: {name}',
+  ach_firstProfit: 'First profit: sell goods above what you paid', ach_bigSale: 'Big haul: 500 akçe profit in one sale', ach_streak5: 'Serial trader: 5 profitable sales in a row',
+  ach_firstHan: 'Innkeeper: build your first caravanserai', ach_threeHans: 'Han chain: own three caravanserais', ach_contracts3: 'A merchant\'s word: deliver 3 contracts',
+  ach_repel1: 'Roads stay open: repel a bandit raid', ach_fleet3: 'Fleet: reach three caravans', ach_akce5000: 'Full purse: reach 5,000 akçe', ach_rumorTrue: 'Ear to the ground: a rumour that came true',
+  newsItemsV23: ['New: Achievements & Records window (title screen and pause menu): 10 achievements, personal records and this trip\'s statistics.', 'New: a "profit streak" notice for consecutive profitable sales and a most-profitable-sale record.', 'Game balance, scoring and existing saves are unchanged.'],
   newsItems: ['Version tag on the title screen and this window: what\'s new, the last 8 trips and badges.', 'The trip log stays on this device only; your save and best score are untouched.', 'New badges: First victory, Swift caravan, Three stars, Five trips.', 'On phones the speed buttons now have a 44 px touch area.', 'Page: Turkish title and description, share card, icon, theme colour, a Turkish 404 page and a "More games" link.', 'Screen-reader labels follow the chosen language.'],
 });
 function t(key, p) {
@@ -4177,7 +4213,15 @@ const GOOD_ICON = {
   ceramics: (c) => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3c3 1.5 4.5 4.5 4 8-.5 4-3.5 7-7 7s-6.5-3-7-7c-.5-3.5 1-6.5 4-8z" fill="${c}"/><path d="M7 12c2 1.5 8 1.5 10 0" stroke="#F2EADB" stroke-width="1.4" fill="none"/><circle cx="12" cy="15.5" r="1.4" fill="#F2EADB"/></svg>`,
 };
 // stil-3d: the goods are the song video's 3D chibi props (assets/3d/mal-*.webp); the drawn SVG stays as the fallback
-const goodIcon = (g) => `<img class="gi gi3" src="assets/3d/mal-${g}.webp" alt="" draggable="false">`;
+const goodIcon = (g) => (FLAGS.noassets && GOOD_ICON[g] ? GOOD_ICON[g](ECONOMY.goods[g].color) : `<img class="gi gi3" data-g="${g}" src="assets/3d/mal-${g}.webp" alt="" draggable="false">`);
+// v2.2: a missing/blocked 3D image falls back to the drawn SVG icon (goods) or is hidden instead of showing a broken-image glyph
+document.addEventListener('error', (e) => {
+  const el = e.target;
+  if (!el || el.tagName !== 'IMG') return;
+  const g = el.dataset && el.dataset.g;
+  if (g && GOOD_ICON[g] && ECONOMY.goods[g]) el.outerHTML = GOOD_ICON[g](ECONOMY.goods[g].color);
+  else el.style.visibility = 'hidden';
+}, true);
 
 // Grand Seljuk Caravanserai Taç Kapı & Golden-Hour Camel Caravan Logo
 const LOGO = `<svg viewBox="0 0 120 120" aria-hidden="true">
@@ -5046,6 +5090,7 @@ function loadGame() {
   sim.load(sv.S);
   bot = FLAGS.auto ? new KervanBot(sim, 'smart') : null;
   attachSim();
+  if (sim.S.status === 'won') sim.continueEndless();   // v2.2: a victory saved via "Main menu" resumes as Endless instead of a frozen map
   game.selCv = null; game.wonShown = sim.S.status !== 'playing';
   closePanels();
   startPlaying();
@@ -5053,7 +5098,7 @@ function loadGame() {
   if (cv && cv.city) { cam.tx = CITIES[cv.city].x; cam.tz = CITIES[cv.city].z + 6; cam.tdist = 120; }
 }
 function startPlaying() {
-  game.started = true; game.paused = false;
+  game.started = true; game.paused = false; profitStreak = 0;
   document.getElementById('title').classList.add('hidden');
   ['hud', 'cvBar'].forEach((id) => document.getElementById(id).classList.remove('hidden'));
   buildHud(); renderCvBar(); updateHud();
@@ -5068,7 +5113,7 @@ function recordBest() {
   const sc = sim.score();
   const best = store.get(BESTKEY);
   const isRecord = !best || sc.score > best.score;
-  if (isRecord && !FLAGS.auto) store.set(BESTKEY, { score: sc.score, stars: sc.stars, day: sc.day });
+  if (isRecord && !FLAGS.auto && !FLAGS.nosave) store.set(BESTKEY, { score: sc.score, stars: sc.stars, day: sc.day });
   return isRecord;
 }
 
@@ -5078,6 +5123,7 @@ function onSimEvent(e) {
     if (e.type === 'han') buildHan(e.han, e.level);
     return;
   }
+  checkAch(e);
   switch (e.type) {
     case 'depart': { $('hint').classList.add('hidden'); const c = sim.caravan(e.cv); const h = c && c.path ? sim.travelHoursToDays(c.path, c.path.d) : 0; if (!FLAGS.auto || e.cv === game.selCv) toast(t('t_depart', { cv: cvName(e.cv), city: cityName(e.to), eta: fmtEta(h) }), 'info'); Sound.bell(0.8); refreshRoute(); renderCvBar(); break; }
     case 'arrive': toast(t('t_arrive', { cv: cvName(e.cv), city: cityName(e.city) }), 'info', 3000); Sound.bell(1, 1.2); refreshRoute(); renderCvBar(); refreshPanels(); break;
@@ -5357,7 +5403,7 @@ function renderCity() {
   p.innerHTML = `<div class="head"><img class="fig3" src="assets/3d/poz-kervanbasi.webp" alt="" draggable="false"><div class="grow"><h2>${cityName(id)}</h2><div class="subtitle">${t('cityTag.' + id)}</div></div>
     <button class="btn icon close" id="cClose" aria-label="${t('close')}">${ICON.close}</button></div>
     ${ev ? `<div class="tag" style="margin-top:8px;background:${ev.type === 'plague' ? 'rgba(110,130,40,.22)' : 'rgba(201,162,74,.3)'}">${ev.type === 'plague' ? ICON.plague : ICON.festival}<b>${t(ev.type === 'plague' ? 'eventPlague' : 'eventFestival')}</b> · ${t('days', { n: ev.days })}</div>` : ''}
-    <div class="row sp" style="margin-top:8px"><span class="row" style="gap:6px">${ICON.rep}<b>${t('rep')}: ${Math.round(rep)}</b> <span class="muted">${t('repLevels')[repLevel(rep)]}</span></span><span class="muted">spread ${Math.round(sim.spread(id) * 100)}%</span></div>
+    <div class="row sp" style="margin-top:8px"><span class="row" style="gap:6px">${ICON.rep}<b>${t('rep')}: ${Math.round(rep)}</b> <span class="muted">${t('repLevels')[repLevel(rep)]}</span></span><span class="muted">${t('spreadLbl')} ${Math.round(sim.spread(id) * 100)}%</span></div>
     <div class="bar" style="margin-top:4px"><i style="width:${rep}%;background:${repColor(rep)}"></i></div>
     <div class="tags">${roleTags}</div>
     ${sendBtn}
@@ -5450,7 +5496,8 @@ function wireTrade(cv, g) {
     ap.disabled = poor; ap.textContent = v > 0 ? t('buyN', { n: v }) : t('sellN', { n: -v });
   };
   sl.oninput = upd;
-  sl.onpointerdown = () => { sliderBusy = true; }; sl.onpointerup = sl.onchange = () => { sliderBusy = false; };
+  sl.onpointerdown = () => { sliderBusy = true; };
+  sl.onpointerup = sl.onchange = sl.onpointercancel = sl.onlostpointercapture = sl.onblur = () => { sliderBusy = false; };   // v2.2: cancel/blur also release the refresh lock
 
   // Quick trade proportion buttons (1/4, 1/2, Max)
   const setQuick = (frac) => {
@@ -5519,9 +5566,12 @@ function renderHan() {
 }
 function refreshPanels() {
   if (sliderBusy) return;
-  if (game.openCity) { const a = document.activeElement, fid = a && a.id; renderCity(); if (fid && $(fid)) $(fid).focus(); }
+  // v2.2: keep the reader's scroll position when a panel is rebuilt (daily tick, trades, arrivals)
+  const pans = [$('cityPanel'), $('cvPanel')], tops = pans.map((el) => (el ? el.scrollTop : 0));
+  if (game.openCity) { const a = document.activeElement, fid = a && a.id; renderCity(); if (fid && $(fid)) $(fid).focus({ preventScroll: true }); }
   if (game.openHan) renderHan();
   if (game.selCv) renderCvPanel();
+  pans.forEach((el, i) => { if (el && tops[i] && !el.classList.contains('hidden')) el.scrollTop = tops[i]; });
 }
 
 // --- route ribbon + preview ---
@@ -5581,7 +5631,7 @@ function updateLabels() {
   for (const id of CITY_IDS) {
     const c = CITIES[id], ev = S.cityEvents[id], el = labels['c_' + id];
     el.classList.toggle('sel', game.openCity === id);
-    placeLabel(el, c.x, c.base + 10, c.z, `<i class="pip" style="background:${repColor(S.rep[id])}"></i>${cityName(id)}${ev ? (ev.type === 'plague' ? ICON.plague : ICON.festival) : ''}`, show || true);
+    placeLabel(el, c.x, c.base + 10, c.z, `<i class="pip" style="background:${repColor(S.rep[id])}"></i>${cityName(id)}${ev ? (ev.type === 'plague' ? ICON.plague : ICON.festival) : ''}`, show);
   }
   for (const id in HANS) {
     const H = HANS[id], own = S.hans[id].level > 0, el = labels['h_' + id];
@@ -5691,10 +5741,11 @@ function openPause() {
     <button class="btn" id="pRestart">${t('restart')}</button>
     <button class="btn" id="pSettings">${ICON.gear}${t('settings')}</button>
     <button class="btn" id="pLedger">${ICON.ledger}${t('ledger')}</button>
+    <button class="btn" id="pAch">${ICON.star}${t('achBtn')}</button>
     <button class="btn" id="pMenu">${t('mainMenu')}</button></div>
     <div class="pause-keys">
-      <div class="key-row"><kbd>WASD / Oklar</kbd> <span>${t('keyPan')}</span></div>
-      <div class="key-row"><kbd>+ - / Tekerlek</kbd> <span>${t('keyZoom')}</span></div>
+      <div class="key-row"><kbd>${t('keyPanKeys')}</kbd> <span>${t('keyPan')}</span></div>
+      <div class="key-row"><kbd>${t('keyZoomKeys')}</kbd> <span>${t('keyZoom')}</span></div>
       <div class="key-row"><kbd>C</kbd> <span>${t('keyCaravan')}</span></div>
       <div class="key-row"><kbd>1 2 3</kbd> <span>${t('keySpeed')}</span></div>
     </div>`);
@@ -5702,6 +5753,7 @@ function openPause() {
   m.querySelector('#pRestart').onclick = () => { closeModal(); store.del(SAVEKEY); newGame(); };
   m.querySelector('#pSettings').onclick = () => showSettings(openPause);
   m.querySelector('#pLedger').onclick = () => showLedger(openPause);
+  m.querySelector('#pAch').onclick = () => showAch(openPause);
   m.querySelector('#pMenu').onclick = () => { save(); closeModal(); toTitle(); };
 }
 function showSettings(back) {
@@ -5816,7 +5868,7 @@ function showEnd(result) {
     ${ar.streak ? `<p class="muted" style="text-align:center;margin:8px 0 0">${esc(ar.streak)}</p>` : ''}
     <div class="menu">${result !== 'bankrupt' ? `<button class="btn primary" id="eEndless">${t('endless')}</button>` : ''}
     <button class="btn ${result === 'bankrupt' ? 'primary' : ''}" id="eAgain">${t('playAgain')}</button><button class="btn" id="eMenu">${t('mainMenu')}</button>
-    ${window.Arena ? `<div class="row" style="gap:8px"><button class="btn" id="eShare" style="flex:1">${t('share')}</button><a class="btn" id="eOther" style="flex:1;text-decoration:none" href="https://furkiozknn.github.io/${ar.other}/" target="_blank" rel="noopener">${t('anotherGame')}</a></div>` : ''}</div>`);
+    ${window.Arena ? `<div class="row" style="gap:8px"><button class="btn" id="eShare" style="flex:1">${t('share')}</button>${window.Arena.portal && window.Arena.portal.name !== 'none' ? '' : `<a class="btn" id="eOther" style="flex:1;text-decoration:none" href="https://furkiozknn.github.io/${ar.other}/" target="_blank" rel="noopener">${t('anotherGame')}</a>`}</div>` : ''}</div>`);
   const sh = m.querySelector('#eShare');
   if (sh) sh.onclick = () => Arena.share({ title: 'Kervan · ' + title, lines: [t('shareScore', { score: fmt(sc.score), stars: sc.stars, day: sc.day })].concat(sim.S.daily ? [t('dailyTag', { d: String(sim.S.daily).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') })] : [], ar.streak ? [ar.streak] : []), url: 'https://furkiozknn.github.io/kervan/' });
   const en = m.querySelector('#eEndless'); if (en) en.onclick = () => afterBreak(() => { sim.continueEndless(); closeModal(); save(); });
@@ -5827,12 +5879,75 @@ function showEnd(result) {
 }
 
 // --- v2.1: sürüm etiketi, Yenilikler penceresi, son seferler (yerel) ---
-const VERSION_TAG = 'v2.1 · Kasım 2026', HISTKEY = 'arena.kervan.history';
+const VERSION_TAG = { toString: () => 'v2.3 · ' + t('verMonth') }, HISTKEY = 'arena.kervan.history';
 function recordHistory(result, sc) {
-  if (FLAGS.auto) return;
+  if (FLAGS.auto || FLAGS.nosave) return;
   const h = store.get(HISTKEY); const list = Array.isArray(h) ? h : [];
   list.unshift({ r: result, score: Math.round(sc.score), stars: sc.stars | 0, day: sc.day | 0 });
   store.set(HISTKEY, list.slice(0, 8));
+}
+
+// --- v2.3: başarımlar, kişisel rekorlar, kâr serisi, sefer istatistikleri ---
+// Yalnız arayüz katmanı: simülasyona, puana ve bulmaca üretimine dokunmaz; yalnız mevcut olayları dinler.
+// Kayıt anahtarı: arena.kervan.ach.v1 = { ach: { id: 1 }, rec: { bestSale, bestStreak } } ('?nosave' ve '?auto' kalıcı yazmaz).
+const ACHKEY = 'arena.kervan.ach.v1';
+const ACH_IDS = ['firstProfit', 'bigSale', 'streak5', 'firstHan', 'threeHans', 'contracts3', 'repel1', 'fleet3', 'akce5000', 'rumorTrue'];
+const kvProfil = (() => {
+  const p = store.get(ACHKEY) || {};
+  const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  return { ach: obj(p.ach) ? p.ach : {}, rec: obj(p.rec) ? p.rec : {} };
+})();
+let profitStreak = 0;
+function saveProfil() { if (!FLAGS.nosave && !FLAGS.auto) store.set(ACHKEY, kvProfil); }
+function unlockAch(id) {
+  if (kvProfil.ach[id]) return;
+  kvProfil.ach[id] = 1; saveProfil();
+  toast(t('achUnlocked', { name: t('ach_' + id).split(':')[0] }), 'good', 5000); Sound.good();
+}
+function checkAch(e) {
+  if (FLAGS.auto || !sim) return;
+  const S = sim.S;
+  switch (e.type) {
+    case 'trade': {
+      if (!(e.q < 0)) break;
+      const c = sim.caravan(e.cv);
+      if (!c || c.owner !== 'player') break;
+      const p = Math.round(e.profit || 0);
+      if (p > 0) {
+        profitStreak++;
+        unlockAch('firstProfit');
+        if (p >= 500) unlockAch('bigSale');
+        if (profitStreak >= 5) unlockAch('streak5');
+        if (profitStreak > (kvProfil.rec.bestStreak || 0)) { kvProfil.rec.bestStreak = profitStreak; saveProfil(); }
+        if (profitStreak === 3 || profitStreak === 5 || profitStreak === 8 || profitStreak === 12) { toast(t('streakToast', { n: profitStreak }), 'good', 3000); Sound.good(); }
+        const prev = kvProfil.rec.bestSale || 0;
+        if (p > prev) { kvProfil.rec.bestSale = p; saveProfil(); if (prev > 0 && p >= 100) toast(t('recSaleToast', { n: fmt(p) }), 'good', 4000); }
+      } else profitStreak = 0;
+      break;
+    }
+    case 'han': unlockAch('firstHan'); if (sim.ownedHans() >= 3) unlockAch('threeHans'); break;
+    case 'contractDone': if (S.stats.delivered >= 3) unlockAch('contracts3'); break;
+    case 'banditRepelled': unlockAch('repel1'); break;
+    case 'newCaravan': if (sim.playerCaravans().length >= 3) unlockAch('fleet3'); break;
+    case 'rumorDone': if (e.r && e.r.came) unlockAch('rumorTrue'); break;
+    default:
+  }
+  if (S.akce >= 5000) unlockAch('akce5000');
+}
+function showAch(back) {
+  game.modalKind = 'news';   // Escape closes it like the news window
+  const row = (a, b) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`;
+  let now = '';
+  if (game.started && sim) {
+    const st = sim.S.stats || {};
+    now = `<h3>${t('achNow')}</h3><ul class="histlist">${row(t('statDay'), String(sim.S.day | 0))}${row(t('statAkce'), fmt(sim.S.akce))}${row(t('statTrips'), fmt(st.trips || 0))}${row(t('statBought'), fmt(st.bought || 0))}${row(t('statSold'), fmt(st.sold || 0))}${row(t('statDelivered'), fmt(st.delivered || 0))}${row(t('statBandits'), fmt(st.bandits || 0))}${row(t('statRepelled'), fmt(st.repelled || 0))}</ul>`;
+  }
+  const best = store.get(BESTKEY), r = kvProfil.rec;
+  const recs = `<h3>${t('achRecs')}</h3><ul class="histlist">${row(t('recBestScore'), best && typeof best.score === 'number' ? fmt(best.score) : t('recNone'))}${row(t('recBestSale'), r.bestSale > 0 ? t('recUnitAkce', { n: fmt(r.bestSale) }) : t('recNone'))}${row(t('recBestStreak'), r.bestStreak > 0 ? t(r.bestStreak === 1 ? 'recUnitSale' : 'recUnitSales', { n: r.bestStreak }) : t('recNone'))}</ul>`;
+  const got = ACH_IDS.filter((id) => kvProfil.ach[id]).length;
+  const list = `<h3>${t('achList', { n: got, m: ACH_IDS.length })}</h3><ul class="badgelist">${ACH_IDS.map((id) => `<li class="${kvProfil.ach[id] ? 'on' : ''}">${esc(t('ach_' + id))}</li>`).join('')}</ul>`;
+  const m = modal(`<h2>${t('achTitle')}</h2>${now}${recs}${list}<div class="menu"><button class="btn primary" id="aClose">${back ? t('back') : t('close')}</button></div>`, true);
+  m.querySelector('#aClose').onclick = () => { if (back) back(); else closeModal(); };
 }
 function showNews() {
   game.modalKind = 'news';
@@ -5841,7 +5956,7 @@ function showNews() {
   const badges = [['bgWin', won.length > 0], ['bgFast', won.some((x) => x.day <= 180)], ['bgStars', won.some((x) => x.stars >= 3)], ['bgFive', list.length >= 5]];
   const hist = list.length ? `<ul class="histlist">${list.map((x) => `<li><span>${t(x.r === 'won' ? 'histWon' : x.r === 'bankrupt' ? 'histBankrupt' : 'histTimeout')}</span><span>${t('histRow', { n: x.day, stars: x.stars, score: fmt(x.score) })}</span></li>`).join('')}</ul>` : `<p class="muted">${t('noHist')}</p>`;
   const m = modal(`<h2>${t('newsTitle')}</h2><p class="muted" style="text-align:center;margin:0 0 8px">${VERSION_TAG}</p>
-    <ul class="newslist">${t('newsItems').map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <ul class="newslist">${t('newsItemsV23').concat(t('newsItemsV22'), t('newsItems')).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${t('histTitle')}</h3>${hist}
     <h3>${t('badgesTitle')}</h3><ul class="badgelist">${badges.map(([k, on]) => `<li class="${on ? 'on' : ''}">${t(k)}</li>`).join('')}</ul>
     <div class="menu"><button class="btn primary" id="nClose">${t('close')}</button></div>`, true);
@@ -5861,6 +5976,7 @@ function renderTitle() {
   $('tMenu').innerHTML = `<button class="btn primary" id="tPlay" ${worldReady ? '' : 'disabled'}>${ICON.play}${t('play')}</button>
     ${canCont ? `<button class="btn" id="tCont" ${worldReady ? '' : 'disabled'}>${t('cont')}${contDetails}</button>` : ''}
     ${dly ? `<button class="btn" id="tDaily" ${worldReady ? '' : 'disabled'}>${t('daily')} <span class="cont-sub">(${dly.done ? t('dailyDone') + ' · ' : ''}${t('dailySub', { s: dly.streak, b: dly.best })})</span></button>` : ''}
+    <button class="btn" id="tAch">${ICON.star}${t('achBtn')}</button>
     <div class="row" style="gap:8px"><button class="btn" id="tSet" style="flex:1">${ICON.gear}${t('settings')}</button><button class="btn" id="tLang" style="flex:1">${ICON.lang}${t('langName')}</button></div>`;
   const onPortal = !!(window.Arena && Arena.portal && Arena.portal.name !== 'none');
   $('tMenu').insertAdjacentHTML('beforeend', `<div class="minirow"><button class="btn" id="tNews">${VERSION_TAG} · ${t('news')}</button>${onPortal ? '' : `<a class="btn" id="tOther" href="https://furkiozknn.github.io/" target="_blank" rel="noopener">${t('otherGames')}</a>`}</div>`);
@@ -5874,6 +5990,7 @@ function renderTitle() {
   const pl = $('tPlay'); if (pl) pl.onclick = () => { Sound.init(); store.del(SAVEKEY); newGame(); };
   const co = $('tCont'); if (co) co.onclick = () => { Sound.init(); loadGame(); };
   const dl = $('tDaily'); if (dl) dl.onclick = () => { Sound.init(); store.del(SAVEKEY); newGame({ daily: Arena.daily() }); };
+  $('tAch').onclick = () => { Sound.init(); showAch(); };
   $('tSet').onclick = () => { Sound.init(); showSettings(); };
   $('tLang').onclick = () => toggleLang();
   document.documentElement.lang = settings.lang;

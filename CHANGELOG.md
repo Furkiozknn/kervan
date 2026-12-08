@@ -1,5 +1,25 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+- **Başarımlar ve Rekorlar:** başlık ekranındaki ve duraklatma menüsündeki yeni pencere; 10 başarım (ilk kâr, büyük vurgun, seri tüccar, han sahibi, zincir han, sözleşme, haydut, filo, 5.000 akçe, doğru söylenti), kişisel rekorlar ve bu seferin istatistikleri. Başarım açılınca bildirim çıkar. Kayıt: `arena.kervan.ach.v1`.
+- **Kâr serisi:** art arda kârlı satışlarda (3, 5, 8, 12) bildirim ve «en kârlı tek satış» rekoru bildirimi. Seri yalnız oturumda tutulur; en uzun seri rekor olarak saklanır.
+- Yalnızca arayüz katmanıdır; simülasyon, puanlama, bulmaca üretimi ve mevcut kayıt anahtarları değişmedi. `?auto` ve `?nosave` kalıcı yazmaz.
+
+## v2.2 · Aralık 2026
+
+- **Zafer kaydı:** zafer ekranından «Ana menü»ye dönüp «Devam et» dersen oyun artık donuk harita yerine Sonsuz modda devam eder.
+- **Paneller:** pazar/han/kervan paneli yenilenirken (gün değişimi, alım-satım, varış) kaydırma konumun korunur; ticaret kaydırıcısı iptal edilen dokunuşta takılı kalmaz.
+- **Kervan paneli:** yolda yön değiştirince rota satırındaki çıkış şehri doğru gösterilir.
+- **Dokunmatik:** panellerde dikey parmak kaydırma açıldı; hızlı ticaret düğmeleri 44 piksel oldu.
+- **Erişilebilirlik:** «hareketi azalt» ayarı oyunun duraklama/sarsıntı efektlerine de uygulanır.
+- **Dil:** şehir panelindeki «fark %», duraklatmadaki klavye kısayolları ve sürüm etiketi (v2.2 · Aralık 2026) seçili dile uyar.
+- **Başlık ekranı:** harita şehir etiketleri oyun başlayana kadar gizli.
+- **Hata dayanıklılığı:** yüklenemeyen 3D görseller kırık simge yerine çizili SVG simgeye (mallar) döner ya da gizlenir; `?noassets` malları çizili simgelerle gösterir.
+- **Performans:** düşük kalitede üst bulanıklık katmanı (`#dof`) kapanır.
+- **Diğer:** `?nosave` artık ayarları, en iyi skoru ve sefer kaydını da yazmaz; portal yapılarında bitiş ekranındaki «Başka bir oyun» bağlantısı gizlenir.
+- Kayıt anahtarları ve oyun dengesi değişmedi.
+
 ## v2.1 · Kasım 2026
 
 - **Yenilikler penceresi:** başlık ekranında sürüm etiketi (v2.1 · Kasım 2026); tıklayınca bu güncellemenin maddeleri açılır (Türkçe ve İngilizce).
