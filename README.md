@@ -47,6 +47,10 @@
 
 </details>
 
+## What's new in v2.2 (December 2026)
+
+- A victory saved via "Main menu" now resumes in Endless mode (it used to open as a frozen map); side panels keep their scroll position while the market refreshes; vertical finger-scroll works inside panels; `?nosave` also skips settings, best score and trip log; missing 3D images fall back to the drawn icons. Details in [CHANGELOG.md](CHANGELOG.md).
+
 ## What's new in v2.1 (November 2026)
 
 - **Version tag and "What's new" window** on the title screen (Turkish and English), with the last 8 finished trips and four badges (first victory, swift caravan = win before day 180, three stars, five trips). The log is stored locally under `arena.kervan.history`; the save, best score and settings keys are untouched.
