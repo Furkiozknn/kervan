@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## v2.4 · Aralık 2026
+
+- **Şehirler arası fiyat karşılaştırma:** pazar tablosunda her malın yanındaki grafik düğmesi, o malın 7 şehirdeki alış/satış fiyatını (satışa göre sıralı, bulunduğun şehir vurgulu) ve açık şehrin son günlerdeki fiyat çizgisini gösterir. Yalnızca ham fiyat; rota önerisi yok. Kervan olmasa da çalışır.
+- **Son durağa dön:** kervan bir şehirdeyken kervan panelinde, geldiği şehre tek dokunuşla dönüş düğmesi (süre gösterilir; otomatik yürütme yok).
+- Yalnızca arayüz katmanıdır; simülasyon, puanlama, bulmaca üretimi ve kayıt anahtarları değişmedi, yeni kayıt anahtarı yok.
+
 ## v2.3 · Aralık 2026
 
 - **Başarımlar ve Rekorlar:** başlık ekranındaki ve duraklatma menüsündeki yeni pencere; 10 başarım (ilk kâr, büyük vurgun, seri tüccar, han sahibi, zincir han, sözleşme, haydut, filo, 5.000 akçe, doğru söylenti), kişisel rekorlar ve bu seferin istatistikleri. Başarım açılınca bildirim çıkar. Kayıt: `arena.kervan.ach.v1`.

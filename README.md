@@ -47,6 +47,11 @@
 
 </details>
 
+## What's new in v2.4 (December 2026)
+
+- **City price comparison:** the button beside each good in the market table lists its buy/sell price in all 7 cities plus a recent price sparkline (raw prices only, no route advice).
+- **Return to last stop:** one-tap button in the caravan panel to send a caravan back to the city it came from (ETA shown, never automatic). UI-only; no new save keys.
+
 ## What's new in v2.3 (December 2026)
 
 - **Achievements & Records** window (title screen and pause menu): 10 achievements with an unlock notice, personal records (best score, most profitable sale, longest profit streak) and this trip's statistics. A "profit streak" notice appears on consecutive profitable sales. UI-only: balance, scoring and existing saves are unchanged; stored locally under `arena.kervan.ach.v1`. Details in [CHANGELOG.md](CHANGELOG.md).
