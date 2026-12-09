@@ -449,6 +449,16 @@ table.goods tr[data-g] {
 }
 table.goods tr[data-g]:hover td { background: rgba(180, 83, 42, 0.1); }
 table.goods td.g { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+table.goods .cmpbtn { margin-left: auto; flex: none; width: 36px; height: 36px; margin-top: -6px; margin-bottom: -6px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--ink-mute); cursor: pointer; }
+table.goods .cmpbtn svg { width: 20px; height: 20px; }
+table.goods .cmpbtn:hover, table.goods .cmpbtn[aria-expanded="true"] { background: rgba(180, 83, 42, 0.14); border-color: rgba(78, 53, 36, 0.35); color: inherit; }
+table.goods td.cmpcell { white-space: normal; text-align: left; padding: 6px 4px 10px; }
+.cmpbox { background: rgba(78, 53, 36, 0.07); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+.cmpbox .cmphead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.cmpbox .spark { width: 96px; height: 24px; flex: none; color: var(--ink-mute); }
+.cmpbox .cmprow { display: grid; grid-template-columns: 1fr 64px 64px; gap: 6px; padding: 3px 0; border-top: 1px dotted rgba(78, 53, 36, 0.3); }
+.cmpbox .cmprow span + span { text-align: right; }
+.cmpbox .cmprow.me { font-weight: 700; }
 .gi { width: 24px; height: 24px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15)); }
 img.gi3 { width: 30px; height: 30px; object-fit: contain; margin: -3px 0; filter: drop-shadow(0 2px 2px rgba(60, 30, 10, 0.3)); }
 .up { color: var(--good); }
@@ -4111,6 +4121,8 @@ Object.assign(STR.tr, {
   ach_firstProfit: 'İlk kâr: bir malı alış fiyatının üstüne sat', ach_bigSale: 'Büyük vurgun: tek satışta 500 akçe kâr', ach_streak5: 'Seri tüccar: art arda 5 kârlı satış',
   ach_firstHan: 'Han sahibi: ilk kervansarayını kur', ach_threeHans: 'Zincir han: üç kervansaray sahibi ol', ach_contracts3: 'Sözünün eri: 3 sözleşme teslim et',
   ach_repel1: 'Yol kesilmez: bir haydut baskınını püskürt', ach_fleet3: 'Filo: üç kervana ulaş', ach_akce5000: 'Kese dolu: 5.000 akçeye ulaş', ach_rumorTrue: 'Kulağı delik: doğru çıkan bir söylenti',
+  cmpAria: 'Şehirleri karşılaştır: {g}', cmpTitle: '{g} · şehirlere göre fiyat', cmpTrend: 'Son {n} gün', backTo: 'Son durağa dön: {city} ({eta})',
+  newsItemsV24: ['Yeni: pazar tablosunda her malın yanındaki düğme, o malın 7 şehirdeki alış/satış fiyatını ve son günlerdeki seyrini gösterir.', 'Yeni: kervan şehirdeyken «Son durağa dön» tek dokunuşla geldiği şehre geri gönderir (süre gösterilir, otomatik değildir).', 'Oyun dengesi, puanlama ve mevcut kayıtlar değişmedi.'],
   newsItemsV23: ['Yeni: Başarımlar ve Rekorlar penceresi (başlık ekranı ve duraklatma menüsü): 10 başarım, kişisel rekorlar ve bu seferin istatistikleri.', 'Yeni: art arda kârlı satışlarda «kâr serisi» bildirimi ve en kârlı satış rekoru.', 'Oyun dengesi, puanlama ve mevcut kayıtlar değişmedi.'],
   newsItems: ['Başlık ekranında sürüm etiketi ve bu pencere: yenilikler, son 8 sefer ve rozetler.', 'Son seferler kaydı yalnız bu cihazda tutulur; mevcut kayıt ve en iyi skor aynen duruyor.', 'Yeni rozetler: İlk zafer, Hızlı kervan, Üç yıldız, Beş sefer.', 'Telefonda hız düğmeleri 44 piksel dokunma alanına çıktı.', 'Sayfa: Türkçe başlık ve açıklama, paylaşım kartı, simge, tema rengi, Türkçe 404 sayfası ve «Diğer oyunlar» bağlantısı.', 'Ekran okuyucu etiketleri seçili dile uyuyor.'],
 });
@@ -4138,6 +4150,8 @@ Object.assign(STR.en, {
   ach_firstProfit: 'First profit: sell goods above what you paid', ach_bigSale: 'Big haul: 500 akçe profit in one sale', ach_streak5: 'Serial trader: 5 profitable sales in a row',
   ach_firstHan: 'Innkeeper: build your first caravanserai', ach_threeHans: 'Han chain: own three caravanserais', ach_contracts3: 'A merchant\'s word: deliver 3 contracts',
   ach_repel1: 'Roads stay open: repel a bandit raid', ach_fleet3: 'Fleet: reach three caravans', ach_akce5000: 'Full purse: reach 5,000 akçe', ach_rumorTrue: 'Ear to the ground: a rumour that came true',
+  cmpAria: 'Compare cities: {g}', cmpTitle: '{g} · price by city', cmpTrend: 'Last {n} days', backTo: 'Return to last stop: {city} ({eta})',
+  newsItemsV24: ['New: the button beside each good in the market table shows its buy/sell price in all 7 cities and its recent trend.', 'New: while a caravan is in a city, "Return to last stop" sends it back to the city it came from in one tap (ETA shown, never automatic).', 'Game balance, scoring and existing saves are unchanged.'],
   newsItemsV23: ['New: Achievements & Records window (title screen and pause menu): 10 achievements, personal records and this trip\'s statistics.', 'New: a "profit streak" notice for consecutive profitable sales and a most-profitable-sale record.', 'Game balance, scoring and existing saves are unchanged.'],
   newsItems: ['Version tag on the title screen and this window: what\'s new, the last 8 trips and badges.', 'The trip log stays on this device only; your save and best score are untouched.', 'New badges: First victory, Swift caravan, Three stars, Five trips.', 'On phones the speed buttons now have a 44 px touch area.', 'Page: Turkish title and description, share card, icon, theme colour, a Turkish 404 page and a "More games" link.', 'Screen-reader labels follow the chosen language.'],
 });
@@ -5337,6 +5351,12 @@ function renderCvPanel() {
     const stops = [cv.from || '', ...cv.path.segs.map((s) => { const r = ROAD_BY_ID[s.road]; return s.sgn > 0 ? r.b : r.a; })].filter(Boolean);
     route = `<h3>${t('route')}</h3><div class="row" style="flex-wrap:wrap;gap:5px">${ICON.route}${stops.map((c) => `<span class="tag">${cityName(c)}</span>`).join('')}</div>`;
   }
+  // v2.4: one-tap return to the city this caravan last left (player-confirmed, shows ETA; never automatic)
+  let backBtn = '';
+  if (inCity && cv.from && cv.from !== cv.city && CITIES[cv.from] && !cv.dest) {
+    const r = sim.route(cv.city, cv.from);
+    if (r) backBtn = `<div class="menu" style="margin-top:10px;display:grid"><button class="btn sm" id="cvBack">${ICON.route}${esc(t('backTo', { city: cityName(cv.from), eta: fmtEta(sim.travelHoursToDays(r, 0)) }))}</button></div>`;
+  }
   p.innerHTML = `<div class="head"><img class="fig3" src="assets/3d/poz-deve.webp" alt="" draggable="false"><div class="grow"><h2>${t('caravan', { n: cv.num })}</h2><div class="subtitle">${status}${eta ? ' · <b>' + eta + '</b>' : ''}</div></div>
     <button class="btn icon close" id="cvClose" aria-label="${t('close')}">${ICON.close}</button></div>
     <h3>${t('cargo')} · ${load}/${cap}</h3><div class="bar"><i style="width:${Math.min(100, load / cap * 100)}%"></i></div>
@@ -5350,6 +5370,7 @@ function renderCvPanel() {
       <div class="muted">${t('upkeep')}</div><b>${fmt1(upkeep)} ${t('akce')}</b>
     </div>
     ${route}
+    ${backBtn}
     <h3>${t('goTo')}</h3>
     <div class="citybtns">${CITY_IDS.filter((c) => c !== cv.city).map((c) => `<button class="btn sm" data-go="${c}" ${cv.dest === c ? 'disabled' : ''}>${cityName(c)}</button>`).join('')}</div>
     ${inCity ? `<div class="menu" style="margin-top:10px;display:grid"><button class="btn primary" id="cvMarket">${t('openMarket')}</button></div>` : ''}`;
@@ -5358,10 +5379,26 @@ function renderCvPanel() {
   act('cvBuyCamel', () => sim.buyCamel(cv)); act('cvSellCamel', () => sim.sellCamel(cv)); act('cvHire', () => sim.hireGuard(cv)); act('cvFire', () => sim.fireGuard(cv));
   p.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => { Sound.click(); cityClicked(b.dataset.go); });
   const mk = $('cvMarket'); if (mk) mk.onclick = () => openCity(cv.city);
+  const bk = $('cvBack'); if (bk) bk.onclick = () => { Sound.click(); cityClicked(cv.from); };
 }
 
 // --- city panel (market + contracts) ---
-let openTrade = null, sliderBusy = false;
+let openTrade = null, sliderBusy = false, cmpGood = null;
+const CMP_ICON = sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-width="2.2"/>');
+// v2.4: raw per-city prices of one good + a sparkline of the open city's recent mid price (display only, reads sim state)
+function cmpBox(id, g) {
+  const h = sim.S.markets[id].hist[g] || [];
+  let spark = '';
+  if (h.length > 1) {
+    const lo = Math.min(...h), hi = Math.max(...h), W = 96, H = 24, rng = hi - lo || 1;
+    const pts = h.map((v, i) => `${(i / (h.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / rng * (H - 4)).toFixed(1)}`).join(' ');
+    spark = `<svg class="spark" viewBox="0 0 ${W} ${H}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${esc(t('cmpTrend', { n: h.length }))}"><polyline points="${pts}"/></svg>`;
+  }
+  const list = CITY_IDS.map((c) => ({ c, buy: sim.buyPrice(c, g), sell: sim.sellPrice(c, g) })).sort((a, b) => b.sell - a.sell);
+  return `<div class="cmpbox"><div class="cmphead"><b>${esc(t('cmpTitle', { g: goodName(g) }))}</b><span class="row muted" style="gap:6px">${esc(t('cmpTrend', { n: h.length }))}${spark}</span></div>
+    <div class="cmprow muted"><span></span><span>${t('buy')}</span><span>${t('sell')}</span></div>
+    ${list.map((x) => `<div class="cmprow ${x.c === id ? 'me' : ''}"><span>${cityName(x.c)}</span><span>${fmt1(x.buy)}</span><span>${fmt1(x.sell)}</span></div>`).join('')}</div>`;
+}
 function openCity(id) {
   game.openCity = id; game.openHan = null; openTrade = null;
   if (isNarrow()) $('cvPanel').classList.add('hidden');
@@ -5385,8 +5422,8 @@ function renderCity() {
     const buy = sim.buyPrice(id, g), sell = sim.sellPrice(id, g), h = m.hist[g], ref = h[Math.max(0, h.length - 4)] || h[0], now = sim.mid(id, g);
     const trend = now > ref * 1.03 ? `<svg class="arrow up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : now < ref * 0.97 ? `<svg class="arrow dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M6 13l6 6 6-6"/></svg>` : '';
     const have = cv ? cv.cargo[g] || 0 : 0;
-    const row = `<tr data-g="${g}" style="cursor:${cv ? 'pointer' : 'default'}" ${cv ? 'tabindex="0"' : ''}><td class="g">${goodIcon(g)}${goodName(g)}${roleOf(id, g) === 'P' ? '<span class="tag p" style="padding:1px 6px">P</span>' : roleOf(id, g) === 'D' ? '<span class="tag d" style="padding:1px 6px">D</span>' : ''}</td><td>${fmt1(buy)}</td><td>${fmt1(sell)} ${trend}</td><td class="muted">${Math.round(m.stock[g])}</td><td>${have || ''}</td></tr>`;
-    return row + (cv && openTrade && openTrade.g === g ? `<tr><td colspan="5">${tradeBox(cv, g)}</td></tr>` : '');
+    const row = `<tr data-g="${g}" style="cursor:${cv ? 'pointer' : 'default'}" ${cv ? 'tabindex="0"' : ''}><td class="g">${goodIcon(g)}${goodName(g)}${roleOf(id, g) === 'P' ? '<span class="tag p" style="padding:1px 6px">P</span>' : roleOf(id, g) === 'D' ? '<span class="tag d" style="padding:1px 6px">D</span>' : ''}<button type="button" class="cmpbtn" data-cmp="${g}" aria-expanded="${cmpGood === g}" aria-label="${esc(t('cmpAria', { g: goodName(g) }))}" title="${esc(t('cmpAria', { g: goodName(g) }))}">${CMP_ICON}</button></td><td>${fmt1(buy)}</td><td>${fmt1(sell)} ${trend}</td><td class="muted">${Math.round(m.stock[g])}</td><td>${have || ''}</td></tr>`;
+    return row + (cmpGood === g ? `<tr><td colspan="5" class="cmpcell">${cmpBox(id, g)}</td></tr>` : '') + (cv && openTrade && openTrade.g === g ? `<tr><td colspan="5">${tradeBox(cv, g)}</td></tr>` : '');
   }).join('');
   const offers = S.offers.filter((o) => o.city === id), active = S.contracts.filter((o) => o.city === id);
   const contractHtml = active.map((o) => `<div class="card"><div class="t">${ICON.contract}${esc(contractLine(o))}</div><div class="row sp" style="margin-top:6px"><span class="muted">${t('progress', { a: o.delivered, b: o.qty })}</span><b>${t('reward')}: ${fmt(o.reward)}</b></div><div class="bar" style="margin-top:6px"><i style="width:${o.delivered / o.qty * 100}%"></i></div></div>`).join('') +
@@ -5423,7 +5460,12 @@ function renderCity() {
   $('cClose').onclick = () => { game.openCity = null; p.classList.add('hidden'); if (game.selCv) renderCvPanel(); };
   p.querySelectorAll('tr[data-g]').forEach((tr) => {
     const go = () => { if (!cv) return; openTrade = openTrade && openTrade.g === tr.dataset.g ? null : { g: tr.dataset.g, v: 0 }; Sound.click(); renderCity(); };
-    tr.onclick = go; tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+    tr.onclick = go; tr.onkeydown = (e) => { if (e.target !== tr) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+  p.querySelectorAll('[data-cmp]').forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    const g = b.dataset.cmp; cmpGood = cmpGood === g ? null : g; Sound.click(); renderCity();
+    const nb = p.querySelector(`[data-cmp="${g}"]`); if (nb) nb.focus({ preventScroll: true });
   });
   p.querySelectorAll('[data-accept]').forEach((b) => b.onclick = () => { const r = sim.acceptContract(+b.dataset.accept); if (r.ok) Sound.good(); renderCity(); });
   p.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => { selectCaravan(+b.dataset.act); openCity(id); });
@@ -5879,7 +5921,7 @@ function showEnd(result) {
 }
 
 // --- v2.1: sürüm etiketi, Yenilikler penceresi, son seferler (yerel) ---
-const VERSION_TAG = { toString: () => 'v2.3 · ' + t('verMonth') }, HISTKEY = 'arena.kervan.history';
+const VERSION_TAG = { toString: () => 'v2.4 · ' + t('verMonth') }, HISTKEY = 'arena.kervan.history';
 function recordHistory(result, sc) {
   if (FLAGS.auto || FLAGS.nosave) return;
   const h = store.get(HISTKEY); const list = Array.isArray(h) ? h : [];
@@ -5956,7 +5998,7 @@ function showNews() {
   const badges = [['bgWin', won.length > 0], ['bgFast', won.some((x) => x.day <= 180)], ['bgStars', won.some((x) => x.stars >= 3)], ['bgFive', list.length >= 5]];
   const hist = list.length ? `<ul class="histlist">${list.map((x) => `<li><span>${t(x.r === 'won' ? 'histWon' : x.r === 'bankrupt' ? 'histBankrupt' : 'histTimeout')}</span><span>${t('histRow', { n: x.day, stars: x.stars, score: fmt(x.score) })}</span></li>`).join('')}</ul>` : `<p class="muted">${t('noHist')}</p>`;
   const m = modal(`<h2>${t('newsTitle')}</h2><p class="muted" style="text-align:center;margin:0 0 8px">${VERSION_TAG}</p>
-    <ul class="newslist">${t('newsItemsV23').concat(t('newsItemsV22'), t('newsItems')).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <ul class="newslist">${t('newsItemsV24').concat(t('newsItemsV23'), t('newsItemsV22'), t('newsItems')).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${t('histTitle')}</h3>${hist}
     <h3>${t('badgesTitle')}</h3><ul class="badgelist">${badges.map(([k, on]) => `<li class="${on ? 'on' : ''}">${t(k)}</li>`).join('')}</ul>
     <div class="menu"><button class="btn primary" id="nClose">${t('close')}</button></div>`, true);
